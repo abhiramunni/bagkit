@@ -274,3 +274,26 @@ function renderTrips(){$('#tripRows').innerHTML=S.trips.length?S.trips.map((t,i)
 $$('#tripRows [data-del-trip]').forEach(b=>b.onclick=()=>{S.trips.splice(+b.dataset.delTrip,1);save();renderTrips()})}
 function render(){renderPresets();
 $('#cabinLimit').value=S.cabinLimit;$('#checkLimit').value=S.checkLimit;$('#feeRate').value=S.feeRate;
+$('#emptyCabin').value=S.empty.cabin;$('#emptyCheck').value=S.empty.check;
+['cL','cW','cD','kL','kW','kD'].forEach(id=>{$('#'+id).value=S.size[id]});
+$('#mah').value=S.mah;$('#volts').value=S.volts;
+renderScale();
+sizeRows($('#cabinSizeRows'),[S.size.cL,S.size.cW,S.size.cD],[55,40,20],115);
+sizeRows($('#checkSizeRows'),[S.size.kL,S.size.kW,S.size.kD],[0,0,0],158);
+renderRules();renderLook();renderChecks();renderTrips();
+$('#statCabin').textContent=kg(bagWeight('cabin'));$('#statCheck').textContent=kg(bagWeight('check'));
+$('#statFee').textContent=inr(fee());$('#statFlags').textContent=flags();
+const heavy=bagWeight('cabin')>=bagWeight('check')?'cabin':'check';
+$('#stubWeight').textContent=kg(bagWeight(heavy));
+$('#stubText').textContent='Your '+(heavy==='cabin'?'cabin':'check-in')+' bag is the heavier one. '+(flags()===0?'Everything checks out — pack it and go.':flags()+' thing'+(flags()>1?'s':'')+' to fix below before this bag flies free.')}
+function bindNum(id,get,set){$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);set(isNaN(v)?0:v);if(['#cabinLimit','#checkLimit','#feeRate'].includes(id))S.preset='custom';save();render()})}
+bindNum('#cabinLimit',0,v=>S.cabinLimit=Math.max(0,v));bindNum('#checkLimit',0,v=>S.checkLimit=Math.max(0,v));
+bindNum('#feeRate',0,v=>S.feeRate=Math.max(0,v));
+bindNum('#emptyCabin',0,v=>S.empty.cabin=Math.max(0,v));bindNum('#emptyCheck',0,v=>S.empty.check=Math.max(0,v));
+['cL','cW','cD','kL','kW','kD'].forEach(id=>bindNum('#'+id,0,v=>S.size[id]=Math.max(0,v)));
+bindNum('#mah',0,v=>S.mah=Math.max(0,v));bindNum('#volts',0,v=>S.volts=Math.max(0,v));
+$('#search').addEventListener('input',renderLook);
+$('#addLiquid').onclick=()=>{const v=parseInt($('#liquidInput').value,10);if(!v||v<1){toast('Type the bottle size in ml first');return}S.liquids.push(v);$('#liquidInput').value='';save();render();toast(v+' ml bottle added')};
+$('#clearBag').onclick=()=>{S.bags[S.activeBag]={};save();render();toast('Bag emptied on the scale')};
+$('#moveHeavy').onclick=()=>{const b=S.activeBag,other=b==='cabin'?'check':'cabin';
+let best=null;ITEMS.forEach(([id,name,w])=>{if((S.bags[b][id]||0)>0&&(!best||w>best.w))best={id,name,w}});
