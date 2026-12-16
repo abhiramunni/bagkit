@@ -251,3 +251,26 @@ else{lv.className='verdict ok';lv.textContent=S.liquids.length+' bottle'+(S.liqu
 const w=wh();$('#whValue').textContent=(Math.round(w*10)/10)+' Wh';
 const pill=$('#whPill'),wv=$('#whVerdict');
 if(w<=100){pill.className='pill';pill.textContent='Cabin OK';wv.className='verdict ok';wv.textContent='At '+(Math.round(w*10)/10)+' Wh this power bank is within the usual 100 Wh cabin limit. Keep it in the cabin bag, never in check-in.'}
+else if(w<=160){pill.className='pill warn';pill.textContent='Approval needed';wv.className='verdict';wv.textContent='At '+(Math.round(w*10)/10)+' Wh this needs airline approval before you fly, and still travels in the cabin only. Ask the airline now, not at the gate.'}
+else{pill.className='pill bad';pill.textContent='Do not fly';wv.className='verdict bad';wv.textContent='At '+(Math.round(w*10)/10)+' Wh this is above the 160 Wh ceiling. It cannot fly in either bag. Leave it home.'}}
+function renderLook(){const filters=[['all','All'],['cabin','Cabin only'],['check','Check-in'],['both','Either'],['warn','Check first'],['never','Not through security']];
+$('#lookFilters').innerHTML=filters.map(([id,name])=>'<button class="chip '+(S.lookFilter===id?'on':'')+'" data-look="'+id+'">'+name+'</button>').join('');
+$$('#lookFilters .chip').forEach(b=>b.onclick=()=>{S.lookFilter=b.dataset.look;save();renderLook()});
+const q=($('#search').value||'').trim().toLowerCase();
+const rows=LOOK.filter(([name,cat,,text])=>(S.lookFilter==='all'||cat===S.lookFilter)&&(!q||(name+' '+text).toLowerCase().includes(q)));
+$('#lookCount').textContent=rows.length+' of '+LOOK.length+' items shown';
+const pillClass={cabin:'',check:'info',both:'',warn:'warn',never:'bad'};
+$('#lookGrid').innerHTML=rows.length?rows.map(([name,cat,label,text])=>'<div class="look"><h3>'+name+'</h3><span class="pill '+pillClass[cat]+'">'+label+'</span><p>'+text+'</p></div>').join(''):'<p style="color:var(--muted)">Nothing matches. Try a shorter word, like “battery” or “jar”.</p>'}
+function renderChecks(){const done=CHECKS.filter((_,i)=>S.checks[i]).length;
+$('#checkLabel').textContent=done+' of '+CHECKS.length+' done';$('#checkPct').textContent=Math.round(done/CHECKS.length*100)+'% ready';
+$('#checkFill').style.width=(done/CHECKS.length*100)+'%';
+$('#checkList').innerHTML=CHECKS.map(([t,d],i)=>'<label class="check '+(S.checks[i]?'done':'')+'"><input type="checkbox" data-check="'+i+'" '+(S.checks[i]?'checked':'')+'><span style="margin:0"><b>'+t+'</b><span>'+d+'</span></span></label>').join('');
+$$('#checkList [data-check]').forEach(c=>c.onchange=()=>{S.checks[c.dataset.check]=c.checked;save();renderChecks()})}
+function summaryText(){return 'BagKit pack summary\nCabin: '+kg(bagWeight('cabin'))+' of '+kg(S.cabinLimit)+' allowed'+(over('cabin')>0.001?' (over by '+kg(over('cabin'))+')':'')+
+'\nCheck-in: '+kg(bagWeight('check'))+' of '+kg(S.checkLimit)+' allowed'+(over('check')>0.001?' (over by '+kg(over('check'))+')':'')+
+'\nEstimated excess fee: '+inr(fee())+'\nLiquids: '+S.liquids.length+' bottles, '+S.liquids.reduce((a,b)=>a+b,0)+' ml total'+(S.liquids.some(x=>x>100)?' — one is over 100 ml, move it':'')+
+'\nPower bank: '+(Math.round(wh()*10)/10)+' Wh ('+(wh()<=100?'cabin OK':wh()<=160?'airline approval needed':'do not fly')+')\nThings to fix: '+flags()}
+function renderTrips(){$('#tripRows').innerHTML=S.trips.length?S.trips.map((t,i)=>'<div class="row"><div><b>'+t.name+'</b><br><span>Cabin '+kg(t.cabin)+' · Check-in '+kg(t.check)+' · Fee '+inr(t.fee)+' · '+t.date+'</span></div><button class="btn ghost" data-del-trip="'+i+'" style="padding:8px 13px">Delete</button></div>').join(''):'<p style="color:var(--muted)">No saved packs yet. Your current sample pack is ready to save.</p>';
+$$('#tripRows [data-del-trip]').forEach(b=>b.onclick=()=>{S.trips.splice(+b.dataset.delTrip,1);save();renderTrips()})}
+function render(){renderPresets();
+$('#cabinLimit').value=S.cabinLimit;$('#checkLimit').value=S.checkLimit;$('#feeRate').value=S.feeRate;
