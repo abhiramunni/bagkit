@@ -228,3 +228,26 @@ $('#readLabel').textContent=(b==='cabin'?'CABIN':'CHECK-IN')+' BAG ON THE SCALE'
 $('#readWeight').textContent=kg(w);
 $('#readDetail').textContent='Limit '+kg(lim)+' · empty bag '+kg(S.empty[b])+' · things '+kg(w-S.empty[b]);
 $('#meterFill').style.width=(lim>0?Math.min(100,w/lim*100):100)+'%';
+const v=$('#scaleVerdict');
+if(lim===0&&w>0.001){v.className='verdict bad';v.textContent='Your fare includes no '+(b==='cabin'?'cabin':'check-in')+' bag, but this one weighs '+kg(w)+'. Add the bag to your booking before the airport, or move everything.'}
+else if(o>0.001){v.className='verdict bad';v.textContent='Over by '+kg(o)+'. At '+inr(S.feeRate)+' per kg that is about '+inr(Math.ceil(o)*S.feeRate)+' at the counter. Remove or move '+kg(o)+' and it flies free.'}
+else{v.className='verdict ok';v.textContent='Under the limit with '+kg(lim-w)+' to spare. '+(lim-w<0.5?'That is tight — leave a little headroom for airport scales.':'Comfortable. The counter will be boring, as it should be.')}
+$('#itemsTitle').textContent='Into the '+(b==='cabin'?'cabin':'check-in')+' bag';
+$('#itemGrid').innerHTML=ITEMS.map(([id,name,w])=>'<div class="item"><div><b>'+name+'</b><span>'+Math.round(w*1000)+' g each</span></div><div class="qty"><button data-dec="'+id+'" aria-label="Remove one '+name+'">−</button><b>'+(S.bags[b][id]||0)+'</b><button data-inc="'+id+'" aria-label="Add one '+name+'">+</button></div></div>').join('');
+$$('#itemGrid [data-inc]').forEach(x=>x.onclick=()=>{S.bags[b][x.dataset.inc]=(S.bags[b][x.dataset.inc]||0)+1;save();render()});
+$$('#itemGrid [data-dec]').forEach(x=>x.onclick=()=>{S.bags[b][x.dataset.dec]=Math.max(0,(S.bags[b][x.dataset.dec]||0)-1);save();render()});
+const other=b==='cabin'?'check':'cabin';
+$('#moveTip').innerHTML='<b>Smart move:</b> the '+(other==='cabin'?'cabin':'check-in')+' bag has '+kg(Math.max(0,limit(other)-bagWeight(other)))+' spare. '+(o>0.001?'Moving '+kg(Math.min(o,Math.max(0,limit(other)-bagWeight(other))))+' across could erase the fee.':'Weight is balanced — nothing needs to move.')}
+function sizeRows(el,dims,limits,totalLimit){const [l,w,d]=dims,[ml,mw,md]=limits,total=l+w+d;
+const row=(name,val,max)=>'<div class="row"><div><b>'+name+': '+val+' cm</b><br><span>Frame allows '+max+' cm</span></div><span class="pill '+(val>max?'bad':'')+'">'+(val>max?(val-max)+' cm over':'Fits')+'</span></div>';
+el.innerHTML=(ml?row('Length',l,ml)+row('Width',w,mw)+row('Depth',d,md):'<div class="row"><div><b>'+l+' × '+w+' × '+d+' cm</b><br><span>Most airlines judge the total, not each side</span></div><span class="pill info">Total rule</span></div>')+
+'<div class="row"><div><b>Total: '+total+' cm</b><br><span>Length + width + depth</span></div><span class="pill '+(total>totalLimit?'bad':'')+'">'+(total>totalLimit?(total-totalLimit)+' cm over':'Within '+totalLimit+' cm')+'</span></div>'}
+function renderRules(){$('#liquidRows').innerHTML=S.liquids.length?S.liquids.map((ml,i)=>'<div class="row"><div><b>'+ml+' ml bottle</b><br><span>'+(ml>100?'Too big for cabin — check-in or decant it':'Fine in the liquids pouch')+'</span></div><span style="display:flex;gap:8px;align-items:center"><span class="pill '+(ml>100?'bad':'')+'">'+(ml>100?'Move it':'OK')+'</span><button class="btn ghost" data-del-liquid="'+i+'" style="padding:7px 12px">Remove</button></span></div>').join(''):'<p style="color:var(--muted)">No bottles yet. Add each cabin bottle.</p>';
+$$('#liquidRows [data-del-liquid]').forEach(b=>b.onclick=()=>{S.liquids.splice(+b.dataset.delLiquid,1);save();render()});
+const total=S.liquids.reduce((a,b)=>a+b,0),big=S.liquids.filter(x=>x>100).length,lv=$('#liquidVerdict');
+if(big){lv.className='verdict bad';lv.textContent=big+' bottle'+(big>1?'s are':' is')+' over 100 ml. Security will take '+(big>1?'them':'it')+' — move to check-in or decant into 100 ml bottles.'}
+else if(total>1000){lv.className='verdict bad';lv.textContent='Total is '+total+' ml — over the roughly 1 litre pouch. Move some bottles to check-in.'}
+else{lv.className='verdict ok';lv.textContent=S.liquids.length+' bottle'+(S.liquids.length===1?'':'s')+', '+total+' ml total. All within the 100 ml rule and the 1 litre pouch.'}
+const w=wh();$('#whValue').textContent=(Math.round(w*10)/10)+' Wh';
+const pill=$('#whPill'),wv=$('#whVerdict');
+if(w<=100){pill.className='pill';pill.textContent='Cabin OK';wv.className='verdict ok';wv.textContent='At '+(Math.round(w*10)/10)+' Wh this power bank is within the usual 100 Wh cabin limit. Keep it in the cabin bag, never in check-in.'}
