@@ -297,3 +297,24 @@ $('#addLiquid').onclick=()=>{const v=parseInt($('#liquidInput').value,10);if(!v|
 $('#clearBag').onclick=()=>{S.bags[S.activeBag]={};save();render();toast('Bag emptied on the scale')};
 $('#moveHeavy').onclick=()=>{const b=S.activeBag,other=b==='cabin'?'check':'cabin';
 let best=null;ITEMS.forEach(([id,name,w])=>{if((S.bags[b][id]||0)>0&&(!best||w>best.w))best={id,name,w}});
+if(!best){toast('Nothing to move — this bag is empty');return}
+S.bags[b][best.id]--;S.bags[other][best.id]=(S.bags[other][best.id]||0)+1;save();render();toast(best.name+' moved to the '+(other==='cabin'?'cabin':'check-in')+' bag')};
+$('#saveTrip').onclick=()=>{const name=$('#tripName').value.trim()||'Untitled trip';
+S.trips.unshift({name,cabin:Math.round(bagWeight('cabin')*10)/10,check:Math.round(bagWeight('check')*10)/10,fee:fee(),date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})});
+$('#tripName').value='';save();renderTrips();toast('Pack saved: '+name)};
+$('#copyBtn').onclick=async()=>{const t=summaryText();try{await navigator.clipboard.writeText(t);toast('Summary copied')}catch(e){toast(t.split('\n')[1])}};
+$('#removeSamples').onclick=()=>{if(!S.samples){toast('Samples already removed');return}S.bags={cabin:{},check:{}};S.liquids=[];S.samples=false;save();render();toast('Sample packing removed — pack your own')};
+let eraseArm=false;$('#eraseBtn').onclick=()=>{if(!eraseArm){eraseArm=true;$('#eraseBtn').textContent='Tap again to erase everything';setTimeout(()=>{eraseArm=false;$('#eraseBtn').textContent='Erase everything'},3500);return}
+localStorage.removeItem(KEY);S=seed();S.seen=true;save();eraseArm=false;$('#eraseBtn').textContent='Erase everything';render();toast('Everything erased. Fresh scale.')};
+$('#guideList').innerHTML=GUIDES.map(([t,d])=>'<details><summary>'+t+'</summary><p>'+d+'</p></details>').join('');
+let coachStep=0;function showCoach(){$('#coach').classList.remove('hide');$('#coachStep').textContent=(coachStep+1)+' of 3';
+$('#coachTitle').textContent=COACH[coachStep][0];$('#coachText').textContent=COACH[coachStep][1];
+$('#coachBtn').textContent=coachStep===2?'Start packing':'Next'}
+function endCoach(){$('#coach').classList.add('hide');S.seen=true;save()}
+$('#coachBtn').onclick=()=>{if(coachStep<2){coachStep++;showCoach()}else endCoach()};
+$('#coachSkip').onclick=endCoach;
+render();
+const intro=$('#intro');function hideIntro(){intro.classList.add('hide');if(!S.seen)setTimeout(showCoach,350)}
+intro.addEventListener('click',hideIntro);
+setTimeout(hideIntro,S.seen?900:3800);
+</script></body></html>
