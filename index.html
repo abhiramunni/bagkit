@@ -90,3 +90,26 @@ footer{margin-top:44px;background:var(--dark);color:#ead7bd;border-radius:26px;p
 <div><label for="emptyCheck">Empty check-in bag (kg)</label><input id="emptyCheck" type="number" min="0" max="12" step="0.1"></div></div>
 <h3 style="font-size:26px;margin:22px 0 12px" id="itemsTitle">Into the cabin bag</h3><div class="items" id="itemGrid"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="clearBag">Empty this bag</button><button class="btn ghost" id="moveHeavy">Move heaviest to other bag</button></div>
+<p class="note" style="margin-top:16px" id="moveTip"></p></div></section>
+
+<section id="size"><div class="secHead"><div><div class="eyebrow">Step 3 · The sizer frame</div><h2>Light is not enough. It must fit.</h2><p>Measure including wheels and handles. A common cabin frame is about 55 × 40 × 20 cm, but low-cost airlines can be stricter.</p></div></div>
+<div class="grid2"><div class="card"><h3 style="font-size:27px;margin-bottom:14px">Cabin bag size (cm)</h3>
+<div class="grid3"><div><label>Length</label><input id="cL" type="number" min="1" max="120"></div><div><label>Width</label><input id="cW" type="number" min="1" max="120"></div><div><label>Depth</label><input id="cD" type="number" min="1" max="120"></div></div>
+<div class="rows" id="cabinSizeRows" style="margin-top:16px"></div></div>
+<div class="card"><h3 style="font-size:27px;margin-bottom:14px">Check-in bag size (cm)</h3>
+<div class="grid3"><div><label>Length</label><input id="kL" type="number" min="1" max="200"></div><div><label>Width</label><input id="kW" type="number" min="1" max="200"></div><div><label>Depth</label><input id="kD" type="number" min="1" max="200"></div></div>
+<div class="rows" id="checkSizeRows" style="margin-top:16px"></div>
+<p class="note" style="margin-top:14px">Many airlines use a total of length + width + depth up to about 158 cm for a checked bag. Oversize can cost more than overweight.</p></div></div></section>
+
+<section id="rules"><div class="secHead"><div><div class="eyebrow">Step 4 · Security favourites</div><h2>Liquids and power banks</h2><p>These two cause most airport-floor dramas. Check them now, while the bin is still your kitchen bin.</p></div></div>
+<div class="grid2"><div class="card"><h3 style="font-size:27px">Cabin liquids</h3>
+<p style="color:var(--muted);line-height:1.55">Each container up to 100 ml, all together in one clear pouch of about 1 litre. A half-empty 200 ml bottle still counts as 200 ml.</p>
+<div class="rows" id="liquidRows"></div>
+<div style="display:flex;gap:10px;margin-top:14px"><input id="liquidInput" type="number" min="1" max="2000" placeholder="Bottle size in ml, e.g. 75"><button class="btn" id="addLiquid">Add bottle</button></div>
+<div class="verdict ok" id="liquidVerdict" style="margin-top:14px"></div></div>
+<div class="card"><h3 style="font-size:27px">Power bank</h3>
+<p style="color:var(--muted);line-height:1.55">Power banks travel in the cabin, never in a checked bag. Airlines judge them in watt-hours, not the big mAh number on the box.</p>
+<div class="grid2"><div><label>Capacity (mAh)</label><input id="mah" type="number" min="0" max="100000" step="500"></div>
+<div><label>Voltage (V)</label><input id="volts" type="number" min="1" max="24" step="0.1"></div></div>
+<div class="rows" style="margin-top:16px"><div class="row"><div><b id="whValue">—</b><br><span>mAh × volts ÷ 1000</span></div><span class="pill" id="whPill">—</span></div></div>
+<div class="verdict ok" id="whVerdict" style="margin-top:14px"></div>
