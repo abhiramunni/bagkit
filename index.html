@@ -136,3 +136,26 @@ footer{margin-top:44px;background:var(--dark);color:#ead7bd;border-radius:26px;p
 </main>
 
 <div id="coach" class="hide"><div class="coachBox"><div class="eyebrow" id="coachStep">1 of 3</div><h2 id="coachTitle"></h2><p id="coachText"></p>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="coachSkip">Skip</button><button class="btn" id="coachBtn">Next</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const KEY='bagkit-v1';
+const PRESETS=[
+{id:'domestic',name:'India domestic · 7 + 15 kg',cabin:7,check:15,fee:600},
+{id:'intl',name:'International economy · 7 + 23 kg',cabin:7,check:23,fee:1200},
+{id:'cabinonly',name:'Cabin only · 7 + 0 kg',cabin:7,check:0,fee:600},
+{id:'custom',name:'Custom from my ticket',cabin:7,check:15,fee:600}];
+const ITEMS=[
+['tshirt','T-shirts / tops',.18],['jeans','Jeans / trousers',.65],['kurta','Kurta / dress',.30],['sweater','Sweater / hoodie',.55],
+['jacket','Jacket / coat',.80],['saree','Saree / formal outfit',.70],['shoes','Shoes (pair)',.90],['laptop','Laptop + sleeve',1.80],
+['charger','Chargers + cables',.25],['powerbank','Power bank',.35],['headphones','Headphones',.30],['camera','Camera kit',1.20],
+['book','Book',.45],['toiletries','Toiletries pouch',.60],['bottle','Empty water bottle',.15],['snacks','Snacks',.40],
+['gifts','Gifts',1.00],['documents','Documents folder',.20]];
+const LOOK=[
+['Power bank','cabin','Cabin only','Never in a checked bag. Keep it where crew can reach it, and check your airline limit on count and use on board.'],
+['Spare lithium batteries','cabin','Cabin only','Cabin only, terminals protected. Loose batteries in a checked bag are a fire risk.'],
+['E-cigarette / vape','cabin','Cabin only','Cabin only on most airlines, and using or charging it on board is banned. Some destinations ban them entirely.'],
+['Perfume','both','Either, with a size rule','Cabin only up to 100 ml in the liquids pouch. Bigger bottles go in check-in, well padded.'],
+['Scissors','check','Check-in','Put scissors in the checked bag. Small blunt craft scissors are sometimes allowed, but do not gamble a good pair.'],
