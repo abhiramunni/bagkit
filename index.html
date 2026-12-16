@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BagKit — Will Your Bag Fly, Or Will It Cost You?</title>
+<meta name="description" content="Check cabin and check-in bag weight, size, liquids and power-bank rules before you reach the airport counter.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf3e7;--ivory:#fffaf0;--ink:#2b1a12;--muted:#7a6252;--bronze:#a9712f;--amber:#e8a33d;--terra:#c1532b;--gold:#d9a441;--line:#e7d7bf;--dark:#211309;--ok:#5d7a3a;--bad:#b03a22;--shadow:0 18px 45px rgba(60,35,10,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}button,input,select{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 35%,#5a3418,#211309 68%);color:#fff3df;display:grid;place-items:center;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.introBag{width:118px;height:92px;margin:auto;animation:bagIn 1.1s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes bagIn{from{transform:translateY(50px) rotate(-6deg) scale(.8);opacity:0}}
+#intro h1{font-size:clamp(52px,11vw,96px);letter-spacing:.02em}.introWord span{display:inline-block;animation:rise .7s both}.introWord span:nth-child(2){animation-delay:.08s}.introWord span:nth-child(3){animation-delay:.16s}.introWord span:nth-child(4){animation-delay:.24s}.introWord span:nth-child(5){animation-delay:.32s}.introWord span:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}#intro p{color:#f2cf9b}.bar{width:min(320px,70vw);height:5px;background:#ffffff2b;border-radius:99px;margin:22px auto;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--terra));animation:load 3.6s linear both}@keyframes load{to{width:100%}}
+header{position:sticky;top:0;z-index:30;background:#2b1a12f2;color:#fff3df;backdrop-filter:blur(10px);border-bottom:3px solid var(--amber)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}.logo{font-family:Fraunces,serif;font-size:28px;font-weight:800}.logo b{color:var(--amber)}
+.nav nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}.nav a{color:#f7dfba;text-decoration:none;font-size:13px;font-weight:700}.nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 20px 70px}
+.pass{margin-top:26px;background:var(--ivory);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.65fr .85fr;overflow:hidden;position:relative}
+.passMain{padding:34px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--terra);font-weight:800;font-size:12px}
+.pass h1{font-size:clamp(40px,6vw,68px);max-width:650px;margin:12px 0}.lead{color:var(--muted);font-size:18px;line-height:1.6;max-width:620px}
+.route{display:flex;align-items:center;gap:14px;margin-top:26px;font-weight:800}.route .dot{width:12px;height:12px;border-radius:50%;background:var(--terra)}.route .line{flex:1;border-top:3px dashed var(--gold);position:relative}.route .line:after{content:"✈";position:absolute;left:48%;top:-17px;color:var(--bronze);font-size:22px;animation:fly 5s ease-in-out infinite alternate}@keyframes fly{from{left:8%}to{left:84%}}
+.stub{background:linear-gradient(160deg,#3a2110,#211309);color:#fff3df;padding:30px;border-left:3px dashed #d9a44188;position:relative}.stub:before,.stub:after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--paper)}.stub:before{top:-14px}.stub:after{bottom:-14px}
