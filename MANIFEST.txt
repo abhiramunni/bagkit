@@ -1,0 +1,10 @@
+BagKit publish manifest
+index.html 44158 bytes sha256:6e5d2735095dd7cd
+README.md 3295 bytes sha256:67a36290adf683cd
+qa-test.js 9053 bytes sha256:7f7941840ec06a47
+bagkit-hero.webp 84680 bytes sha256:d118248d06843ffb
+bagkit-flatlay.webp 153870 bytes sha256:5ce75e9bc8142b74
+favicon.svg 420 bytes sha256:178ac7366b97bea2
+LICENSE 1069 bytes sha256:7a2b054ff368c202
+404.html 497 bytes sha256:ee8b9a6ec5877692
+robots.txt 23 bytes sha256:16ceb5ee3e0dc13a
