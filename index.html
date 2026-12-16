@@ -67,3 +67,26 @@ footer{margin-top:44px;background:var(--dark);color:#ead7bd;border-radius:26px;p
 <div class="hero"><img class="heroImg" src="bagkit-hero.webp" alt="Leather cabin bag and backpack on an airport baggage scale at golden hour" onerror="this.style.display='none'">
 <div class="heroCap"><b>The counter is a bad place for surprises.</b><p>Two minutes here beats repacking on the airport floor.</p></div></div>
 
+<div class="stats">
+<div class="stat"><b id="statCabin">—</b><span>Cabin bag, packed</span></div>
+<div class="stat"><b id="statCheck">—</b><span>Check-in bag, packed</span></div>
+<div class="stat"><b id="statFee">₹0</b><span>Estimated excess fee</span></div>
+<div class="stat"><b id="statFlags">0</b><span>Things to fix</span></div></div>
+
+<section id="allowance"><div class="secHead"><div><div class="eyebrow">Step 1 · Your ticket</div><h2>What does your fare allow?</h2><p>Pick the closest preset, then correct the numbers from your ticket. Airlines differ — your booking always wins.</p></div></div>
+<div class="card"><div class="presets" id="presets"></div>
+<div class="grid3" style="margin-top:18px">
+<div><label for="cabinLimit">Cabin limit (kg)</label><input id="cabinLimit" type="number" min="0" max="30" step="0.5"></div>
+<div><label for="checkLimit">Check-in limit (kg)</label><input id="checkLimit" type="number" min="0" max="60" step="0.5"></div>
+<div><label for="feeRate">Excess fee (₹ per kg)</label><input id="feeRate" type="number" min="0" max="5000" step="50"></div></div>
+<p class="note" style="margin-top:16px"><b>Plain words:</b> many India domestic fares include about 7 kg cabin and 15 kg check-in, but saver fares may include no check-in bag at all. International economy is often 7 kg cabin and 23 kg check-in. Always confirm on your ticket.</p></div></section>
+
+<section id="scale"><div class="secHead"><div><div class="eyebrow">Step 2 · The scale</div><h2>Pack it. Weigh it. Fix it.</h2><p>Tap + for everything going in. Weights are honest averages — a bathroom scale at home is still the final judge.</p></div></div>
+<div class="scale"><div class="tabs"><button class="tab" data-bag="cabin">Cabin bag</button><button class="tab" data-bag="check">Check-in bag</button></div>
+<div class="readout"><small id="readLabel">CABIN BAG ON THE SCALE</small><b id="readWeight">0.0 kg</b><span id="readDetail"></span></div>
+<div class="meter"><i id="meterFill"></i></div><div class="verdict" id="scaleVerdict"></div></div>
+<div class="card" style="margin-top:16px"><div class="grid2">
+<div><label for="emptyCabin">Empty cabin bag (kg)</label><input id="emptyCabin" type="number" min="0" max="10" step="0.1"></div>
+<div><label for="emptyCheck">Empty check-in bag (kg)</label><input id="emptyCheck" type="number" min="0" max="12" step="0.1"></div></div>
+<h3 style="font-size:26px;margin:22px 0 12px" id="itemsTitle">Into the cabin bag</h3><div class="items" id="itemGrid"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="clearBag">Empty this bag</button><button class="btn ghost" id="moveHeavy">Move heaviest to other bag</button></div>
