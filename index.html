@@ -44,3 +44,26 @@ label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bot
 .progress{height:11px;background:#eadfc9;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));transition:width .4s}
 .flat{height:320px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
 details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 19px}details+details{margin-top:11px}summary{font-family:Fraunces,serif;font-size:21px;font-weight:800;cursor:pointer}details p{color:var(--muted);line-height:1.65}
+#coach{position:fixed;inset:0;z-index:50;background:#21130999;display:grid;place-items:end center;padding:22px}#coach.hide{display:none}.coachBox{background:var(--ivory);max-width:560px;width:100%;border-radius:24px;padding:26px;box-shadow:var(--shadow)}.coachBox h2{font-size:32px;margin:8px 0}.coachBox p{color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff3df;padding:13px 19px;border-radius:999px;font-weight:800;z-index:70;transition:.35s;opacity:0}.toast.show{transform:translate(-50%,0);opacity:1}
+footer{margin-top:44px;background:var(--dark);color:#ead7bd;border-radius:26px;padding:28px;line-height:1.65}footer b{color:#fff3df}
+@media(max-width:850px){.pass,.grid2,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.items,.lookup{grid-template-columns:1fr 1fr}.stub{border-left:0;border-top:3px dashed #d9a44188}.nav nav{display:none}.hero{height:300px}}
+@media(max-width:540px){.items,.lookup,.stats{grid-template-columns:1fr}.passMain,.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div>
+<svg class="introBag" viewBox="0 0 140 110" aria-hidden="true"><rect x="18" y="34" width="104" height="64" rx="16" fill="#c1532b"/><rect x="48" y="12" width="44" height="28" rx="12" fill="none" stroke="#e8a33d" stroke-width="8"/><path d="M42 34v64M98 34v64" stroke="#7c2d12" stroke-width="8"/><rect x="60" y="58" width="20" height="15" rx="4" fill="#e8a33d"/></svg>
+<h1 class="introWord"><span>B</span><span>a</span><span>g</span><span>K</span><span>i</span><span>t</span></h1>
+<p>Weigh it here. Not at the counter.</p><div class="bar"><i></i></div><small>Tap anywhere to skip</small></div></div>
+
+<header><div class="nav"><div class="logo">Bag<b>Kit</b></div><nav><a href="#scale">Scale</a><a href="#size">Size</a><a href="#rules">Liquids &amp; batteries</a><a href="#lookup">Can I pack it?</a><a href="#checklist">Checklist</a></nav></div></header>
+<main class="wrap">
+<div class="pass"><div class="passMain"><div class="eyebrow">Check-in counter · No queue</div>
+<h1>Will your bag fly, or will it cost you?</h1>
+<p class="lead">Pack on this page first. BagKit adds up the weight, checks the size, flags the liquids and batteries security loves to confiscate, and estimates the excess fee before the airport does.</p>
+<div class="route"><span>HOME</span><span class="dot"></span><span class="line"></span><span class="dot"></span><span>BOARDING</span></div></div>
+<aside class="stub"><small>Your heaviest bag</small><div class="big" id="stubWeight">—</div><p id="stubText">Add your things below and this stub becomes your counter verdict.</p><p><b>Rule of thumb:</b> weigh the empty bag too. It counts.</p></aside></div>
+
+<div class="hero"><img class="heroImg" src="bagkit-hero.webp" alt="Leather cabin bag and backpack on an airport baggage scale at golden hour" onerror="this.style.display='none'">
+<div class="heroCap"><b>The counter is a bad place for surprises.</b><p>Two minutes here beats repacking on the airport floor.</p></div></div>
+
