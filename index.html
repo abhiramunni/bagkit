@@ -182,3 +182,26 @@ const CHECKS=[
 ['Weighed both bags at home','Bathroom scale trick: weigh yourself, then yourself holding the bag. Subtract.'],
 ['Empty-bag weight counted','A “light” trolley can still weigh 3–4 kg before a single shirt goes in.'],
 ['Liquids pouch ready','Every container 100 ml or less, one clear pouch, easy to pull out at security.'],
+['Power bank in the cabin bag','And its watt-hours checked. Never in the checked bag.'],
+['Medicines and documents in cabin','Passport, cards, medicines, chargers — nothing you cannot lose goes in the hold.'],
+['One change of clothes in cabin','If the checked bag takes a holiday of its own, you still have tomorrow covered.'],
+['Bags measured with wheels','Wheels and handles count in the sizer frame.'],
+['Name tag inside and outside','Outside tags tear off. Inside tags bring bags home.'],
+['Checked bag photographed','One photo of the bag and its contents speeds up any lost-bag claim.'],
+['Allowance re-checked on the ticket','Saver fares love removing the check-in bag quietly.']];
+const GUIDES=[
+['Why cabin bags get weighed more now','Airlines moved weight from the hold to the cabin as checked allowances shrank. Gate staff weigh cabin bags when the flight is full, and an overweight cabin bag can be sent to the hold at a fee — with your laptop and power bank needing a quick rescue first. Packing to the limit at home avoids that scramble.'],
+['The bathroom-scale trick','Stand on the scale alone and note the number. Pick up the bag and note it again. The difference is your bag, accurate enough to stay out of trouble. Leave half a kilo of headroom — airport scales and yours will never agree exactly.'],
+['Wear the heavy things','Shoes, jacket and the thick sweater are the heaviest items most people pack. Wearing them moves a kilo or two off the scale without removing anything from the trip. It is the oldest trick in flying because it works.'],
+['Pre-book excess, never pay at the counter','Extra baggage bought online before check-in is usually far cheaper than the per-kilo counter rate. If BagKit says you are over, either remove things, move them between bags, or pre-book — in that order.'],
+['Liquids: the container size is the rule','Security judges the bottle, not the amount left in it. A 200 ml shampoo with a splash left is still a 200 ml container. Decant into 100 ml bottles or move the big bottle to the checked bag.'],
+['Splitting weight between travellers','Some airlines pool checked weight for passengers on the same booking; many do not, and cabin weight is almost never pooled. If one bag is over and another is under, ask — but pack as if the answer is no.']];
+const COACH=[['Start with your ticket','Pick the allowance preset closest to your fare, then correct the numbers. Saver fares quietly remove check-in bags.'],
+['Pack on the scale','Tap + for everything in each bag. BagKit totals it live and warns you before the counter does.'],
+['Check the troublemakers','Liquids over 100 ml and power banks over 100 Wh are the two things security takes. Check both here.']];
+function seed(){return{seen:false,preset:'domestic',cabinLimit:7,checkLimit:15,feeRate:600,activeBag:'cabin',
+empty:{cabin:2.8,check:3.6},
+bags:{cabin:{laptop:1,charger:1,powerbank:1,book:1,headphones:1,documents:1,jacket:1},
+check:{tshirt:5,jeans:2,kurta:2,sweater:1,shoes:1,toiletries:1,gifts:1}},
+size:{cL:54,cW:37,cD:21,kL:70,kW:45,kD:28},liquids:[100,80,50,200],mah:20000,volts:3.7,
+checks:{},trips:[],samples:true,lookFilter:'all'}}
