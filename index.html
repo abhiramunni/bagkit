@@ -205,3 +205,26 @@ bags:{cabin:{laptop:1,charger:1,powerbank:1,book:1,headphones:1,documents:1,jack
 check:{tshirt:5,jeans:2,kurta:2,sweater:1,shoes:1,toiletries:1,gifts:1}},
 size:{cL:54,cW:37,cD:21,kL:70,kW:45,kD:28},liquids:[100,80,50,200],mah:20000,volts:3.7,
 checks:{},trips:[],samples:true,lookFilter:'all'}}
+let S;try{S=Object.assign(seed(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const kg=n=>{n=Math.round(n*1000)/1000;return (Math.round(n*10)/10).toFixed(1)+' kg'};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function bagWeight(b){let t=S.empty[b]||0;ITEMS.forEach(([id,,w])=>{t+=(S.bags[b][id]||0)*w});return t}
+function limit(b){return b==='cabin'?S.cabinLimit:S.checkLimit}
+function over(b){return Math.max(0,bagWeight(b)-limit(b))}
+function fee(){return Math.ceil(over('cabin'))*S.feeRate+Math.ceil(over('check'))*S.feeRate}
+function wh(){return S.mah*S.volts/1000}
+function flags(){let f=0;if(over('cabin')>0.001)f++;if(over('check')>0.001)f++;
+if(S.size.cL>55||S.size.cW>40||S.size.cD>20)f++;
+if(S.size.kL+S.size.kW+S.size.kD>158)f++;
+if(S.liquids.some(x=>x>100)||S.liquids.reduce((a,b)=>a+b,0)>1000)f++;
+if(wh()>100)f++;return f}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function renderPresets(){$('#presets').innerHTML=PRESETS.map(p=>'<button class="chip '+(S.preset===p.id?'on':'')+'" data-preset="'+p.id+'">'+p.name+'</button>').join('');
+$$('#presets .chip').forEach(b=>b.onclick=()=>{const p=PRESETS.find(x=>x.id===b.dataset.preset);S.preset=p.id;if(p.id!=='custom'){S.cabinLimit=p.cabin;S.checkLimit=p.check;S.feeRate=p.fee}save();render()})}
+function renderScale(){const b=S.activeBag,w=bagWeight(b),lim=limit(b),o=over(b);
+$$('.tab').forEach(t=>{t.classList.toggle('on',t.dataset.bag===b);t.onclick=()=>{S.activeBag=t.dataset.bag;save();render()}});
+$('#readLabel').textContent=(b==='cabin'?'CABIN':'CHECK-IN')+' BAG ON THE SCALE';
+$('#readWeight').textContent=kg(w);
+$('#readDetail').textContent='Limit '+kg(lim)+' · empty bag '+kg(S.empty[b])+' · things '+kg(w-S.empty[b]);
+$('#meterFill').style.width=(lim>0?Math.min(100,w/lim*100):100)+'%';
