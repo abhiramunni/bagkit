@@ -113,3 +113,26 @@ footer{margin-top:44px;background:var(--dark);color:#ead7bd;border-radius:26px;p
 <div><label>Voltage (V)</label><input id="volts" type="number" min="1" max="24" step="0.1"></div></div>
 <div class="rows" style="margin-top:16px"><div class="row"><div><b id="whValue">—</b><br><span>mAh × volts ÷ 1000</span></div><span class="pill" id="whPill">—</span></div></div>
 <div class="verdict ok" id="whVerdict" style="margin-top:14px"></div>
+<p class="note" style="margin-top:14px">Up to 100 Wh is normally fine in cabin. 100–160 Wh usually needs airline approval. Above 160 Wh, leave it home. Some airlines also limit how many you may carry and ban using them on board — check yours.</p></div></div></section>
+
+<section id="lookup"><div class="secHead"><div><div class="eyebrow">Quick answers</div><h2>Can I pack it?</h2><p>Search the thing in your hand. “Check-in” means it should not be in your cabin bag.</p></div></div>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="search" style="flex:1;min-width:220px" placeholder="Try: scissors, perfume, coconut, lighter…">
+<div class="presets" id="lookFilters"></div></div><p id="lookCount" style="color:var(--muted);font-weight:700"></p><div class="lookup" id="lookGrid"></div></div></section>
+
+<div class="flat" style="margin-top:34px"><img class="flatImg" src="bagkit-flatlay.webp" alt="Open suitcase neatly packed with folded clothes, a clear liquids pouch, headphones and a book" onerror="this.style.display='none'"></div>
+
+<section id="checklist"><div class="secHead"><div><div class="eyebrow">Before you leave</div><h2>The no-drama checklist</h2><p>Tick these at home and the counter becomes boring — exactly how it should be.</p></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:14px;align-items:center"><b id="checkLabel"></b><span class="pill info" id="checkPct"></span></div>
+<div class="progress" style="margin:12px 0 16px"><i id="checkFill"></i></div><div class="rows" id="checkList"></div></div></section>
+
+<section><div class="secHead"><div><div class="eyebrow">Keep it</div><h2>Save this pack</h2><p>Save the totals for this trip, or copy a summary to send to whoever is travelling with you.</p></div></div>
+<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="tripName" style="flex:1;min-width:220px" placeholder="Trip name, e.g. Kochi for Christmas"><button class="btn" id="saveTrip">Save pack</button><button class="btn dark" id="copyBtn">Copy summary</button></div>
+<div class="rows" id="tripRows" style="margin-top:16px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="removeSamples">Remove sample packing</button><button class="btn ghost" id="eraseBtn">Erase everything</button></div></div></section>
+
+<section><div class="secHead"><div><div class="eyebrow">Plain words</div><h2>Guides that save money</h2></div></div><div id="guideList"></div></section>
+
+<footer><b>BagKit</b> · A packing helper, not an airline rulebook. Allowances, sizes, battery limits and fees change by airline, fare and route — your ticket and airline website are the final word. Nothing you type leaves this device; your pack is saved only in this browser.</footer>
+</main>
+
+<div id="coach" class="hide"><div class="coachBox"><div class="eyebrow" id="coachStep">1 of 3</div><h2 id="coachTitle"></h2><p id="coachText"></p>
